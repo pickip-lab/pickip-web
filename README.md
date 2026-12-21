@@ -33,3 +33,5 @@ src/
 기능이 생기면 `src/features/<기능명>` 안에 해당 기능의 API, 상태, 화면 조각을 함께 둡니다. 아직 없는 기능의 빈 디렉터리는 만들지 않습니다. 페이지는 필요한 feature를 조합하고, feature는 다른 feature의 내부 파일을 직접 가져오지 않습니다.
 
 디자인 원본은 `pickip-design`에 있습니다. 로그인·플랫폼 연결·수집 규칙·보관함은 백엔드 API에 연결되어 있습니다. 인증과 연결 설정은 [docs/integration.md](docs/integration.md)에서 관리합니다.
+
+랜딩·앱 다운로드 안내와 첫 설정 흐름은 [시작 가이드 문서](docs/onboarding.md)에서 관리합니다.

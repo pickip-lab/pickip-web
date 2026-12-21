@@ -28,6 +28,7 @@ export function RulesPage() {
 
   return <>
     <div className="page-head"><div className="copy"><p className="eyebrow">REACTION RULES</p><h1 className="title">수집 규칙</h1><p className="subtitle">정한 이모지를 메시지에 누르면 해당 분류로 저장해요.</p></div>{selected && <Link className="primary" to={`/rules/new?connectionId=${selected.id}`}>＋ 이모지 직접 추가</Link>}</div>
+    <Link className="setup-guide-link" to="/welcome">시작 가이드 이어하기 ↗</Link>
     <RequestState loading={connections.isPending} error={connections.error} retry={() => void connections.refetch()}>
       {!selected ? <div className="card empty-card"><div><h2>먼저 플랫폼을 연결해 주세요</h2><p>연결된 플랫폼별로 이모지 규칙을 만들 수 있어요.</p><Link className="primary" to="/connections">플랫폼 연결하기</Link></div></div> :
         <div className="rules-layout"><section className="card rules-main"><label className="field-label" htmlFor="rule-connection">적용할 연결</label><select className="select-input" id="rule-connection" value={selected.id} onChange={(event) => { setError(''); setParams({ connectionId: event.target.value }) }}>{available.map((item) => <option value={item.id} key={item.id}>{providers[item.provider].name} · {item.workspaceName}{item.status === 'DISCONNECTED' ? ' (해제됨)' : ''}</option>)}</select>

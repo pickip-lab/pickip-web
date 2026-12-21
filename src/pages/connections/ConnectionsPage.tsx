@@ -28,6 +28,7 @@ export function ConnectionsPage() {
   return <>
     <div className="page-head"><div className="copy"><p className="eyebrow">CONNECT</p><h1 className="title">플랫폼 연결</h1><p className="subtitle">중요한 대화가 있는 곳을 연결해 주세요. 연결한 계정의 메시지만 골라 담을 수 있어요.</p></div></div>
     {error && <p className="form-error" role="alert">{error}</p>}
+    <Link className="setup-guide-link" to="/welcome">시작 가이드 이어하기 ↗</Link>
     <RequestState loading={connections.isPending} error={connections.error} retry={() => void connections.refetch()}>
       <div className="connection-grid">
         {providerKeys.map((provider) => {
