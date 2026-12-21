@@ -20,7 +20,7 @@ export function AppDownloads() {
         {url ? <>
           <a className="primary" href={url} target="_blank" rel="noopener noreferrer" aria-describedby={apk ? 'android-install-summary' : undefined}>{apk ? 'Android APK 다운로드' : `${store}에서 다운로드 ↗`}</a>
           {apk && <>
-            <p id="android-install-summary">v{apk.version} · 무료 직접 설치<br />Google Play에 등록되지 않은 앱입니다.</p>
+            <p id="android-install-summary">v{apk.version} · 테스트 버전 · 무료 직접 설치<br />Google Play에 등록되지 않은 앱입니다.</p>
             <details className="apk-install-guide">
               <summary>설치·업데이트 방법</summary>
               <ol>
