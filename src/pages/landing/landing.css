@@ -66,6 +66,11 @@
 .landing-downloads { background: #f6f1fc; padding: 96px 40px; text-align: center; }
 .download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 38px auto 26px; gap: 20px; }
 .download-card { padding: 32px 24px; background: #fff; border: 1px solid #e5dcee; border-radius: 18px; }
+.apk-install-guide { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e8e1ee; text-align: left; font-size: 12px; color: #6b557f; }
+.apk-install-guide summary { cursor: pointer; min-height: 44px; align-content: center; font-weight: 600; }
+.apk-install-guide ol { margin: 10px 0; padding-left: 20px; color: #716579; line-height: 1.9; }
+.apk-install-guide li + li { margin-top: 10px; }
+.apk-release-link { display: inline-flex; align-items: center; min-height: 44px; color: #5d466f; font-weight: 600; }
 .device-mark { display: inline-grid; place-items: center; min-width: 58px; min-height: 42px; border: 1px solid #e5deef; border-radius: 11px; padding: 0 12px; color: #756287; font-size: 11px; font-weight: 700; }
 .download-card h3 { font-size: 20px; margin: 20px 0; letter-spacing: -.03em; }
 .release-status { color: #6b557f; background: #f0e8f9; font-size: 11px; padding: 6px 11px; border-radius: 20px; display: inline-block; }
