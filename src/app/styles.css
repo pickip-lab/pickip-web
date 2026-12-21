@@ -324,3 +324,5 @@ body.preview-only .preview-switcher { display: none; }
   .message-row { padding: 18px 16px; }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
+
+.setup-guide-link { display: inline-flex; align-items: center; font-size: 12px; color: #6e5485; min-height: 44px; text-decoration: none; margin-bottom: 16px; }

@@ -11,7 +11,7 @@ export function StartPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
-  if (status === 'authenticated') return <Navigate to="/inbox" replace />
+  if (status === 'authenticated') return <Navigate to="/welcome" replace />
 
   async function login() {
     setBusy(true)

@@ -32,7 +32,7 @@ export function ProfilePage() {
       {user.isPending && <p role="status">계정 정보를 불러오는 중입니다.</p>}
       {user.isError && <p role="alert">계정 정보를 불러오지 못했습니다. <button className="text-button" type="button" onClick={() => user.refetch()}>다시 시도</button></p>}
       {user.data && <div className="profile-header"><span className="avatar">{(user.data.displayName || 'P').slice(0, 1)}</span><div><strong>{user.data.displayName || 'PICKIP 사용자'}</strong><small>{user.data.email || '카카오 계정으로 로그인'}</small></div></div>}
-      <div className="profile-links"><Link to="/connections">연결한 플랫폼 <span>›</span></Link><Link to="/rules">수집 규칙 <span>›</span></Link><button type="button" onClick={logout} disabled={busy}>로그아웃 <span>›</span></button></div>
+      <div className="profile-links"><Link to="/welcome?review=1">시작 가이드 <span>›</span></Link><Link to="/connections">연결한 플랫폼 <span>›</span></Link><Link to="/rules">수집 규칙 <span>›</span></Link><button type="button" onClick={logout} disabled={busy}>로그아웃 <span>›</span></button></div>
       {error && <p className="form-error" role="alert">{error}</p>}
     </section>
   </>

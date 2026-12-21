@@ -1,0 +1,47 @@
+.onboarding-layout { min-height: 100dvh; background: #fbf9fe; }
+.onboarding-header { max-width: 1160px; margin: auto; padding: 24px 36px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.onboarding-header > a:last-child { font-size: 12px; color: #736181; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 16px; }
+.onboarding-main { max-width: 780px; padding: 48px 28px 80px; margin: auto; }
+.onboarding-heading h1 { margin: 0; font-size: clamp(35px, 5vw, 49px); line-height: 1.25; letter-spacing: -.06em; }
+.onboarding-heading > p:last-child { color: #7b7184; line-height: 1.9; font-size: 14px; margin: 20px 0 38px; }
+.onboarding-progress { margin-bottom: 28px; }
+.onboarding-progress label { display: flex; justify-content: space-between; font-size: 12px; color: #7d6e8a; margin-bottom: 10px; }
+.onboarding-progress strong { color: #534260; }
+.onboarding-progress progress { width: 100%; height: 5px; display: block; border: 0; border-radius: 5px; background: #e9e1f1; accent-color: #9f83bc; }
+.onboarding-progress progress::-webkit-progress-bar { background: #e9e1f1; border-radius: 5px; }
+.onboarding-progress progress::-webkit-progress-value { background: #9f83bc; border-radius: 5px; }
+.onboarding-progress progress::-moz-progress-bar { background: #9f83bc; border-radius: 5px; }
+.onboarding-workspace { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 22px; font-size: 12px; }
+.onboarding-workspace select { border: 1px solid #ded3e8; padding: 10px; border-radius: 8px; background: #fff; max-width: 100%; }
+.onboarding-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.onboarding-steps > li { border: 1px solid #e7dfed; border-radius: 16px; padding: 28px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; background: #fff; }
+.onboarding-steps > li.step-current { border-color: #b19ac9; box-shadow: 0 8px 28px #64447709; }
+.onboarding-number { width: 36px; height: 36px; border-radius: 100%; background: #f0eaf7; color: #897298; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.step-done .onboarding-number { background: #2b2235; color: #e9dbfa; }
+.onboarding-step-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 8px; }
+.onboarding-step-head h2 { margin: 6px 0; font-size: 17px; letter-spacing: -.035em; }
+.onboarding-step-head > span { color: #8e7b9c; font-size: 10px; }
+.onboarding-steps p { font-size: 12px; line-height: 1.9; color: #82758d; margin: 8px 0 16px; }
+.onboarding-link { color: #70557f; font-size: 12px; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; gap: 14px; }
+.onboarding-instructions { margin: 20px 0; padding: 18px; border-radius: 10px; background: #f8f4fc; }
+.onboarding-instructions h3 { font-size: 12px; margin: 0 0 12px; }
+.onboarding-instructions ol { padding-left: 18px; color: #776583; font-size: 12px; line-height: 1.9; }
+.onboarding-instructions li { margin: 8px 0; }
+.onboarding-instructions code { color: #503765; background: #ece2f6; padding: 3px 5px; border-radius: 4px; }
+.onboarding-instructions > p:last-child { font-size: 11px; margin: 14px 0 0; }
+.onboarding-bottom { padding: 28px 0 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.onboarding-bottom p { font-size: 11px; line-height: 1.8; color: #877790; margin: 0; }
+@media (max-width: 600px) {
+  .onboarding-header { padding: 18px 20px; }
+  .onboarding-header .brand { font-size: 16px; }
+  .onboarding-main { padding: 26px 20px 50px; }
+  .onboarding-heading > p:last-child { font-size: 12px; }
+  .onboarding-steps > li { padding: 20px 16px; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+  .onboarding-number { width: 28px; height: 28px; font-size: 10px; margin-top: 4px; }
+  .onboarding-step-head { display: block; }
+  .onboarding-step-head > span { display: block; margin: 4px 0 10px; }
+  .onboarding-instructions { padding: 14px; margin-left: -42px; }
+  .onboarding-instructions code { font-size: 11px; }
+  .onboarding-bottom { align-items: stretch; flex-direction: column; }
+  .onboarding-workspace select { font-size: 16px; }
+}
