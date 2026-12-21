@@ -11,6 +11,6 @@ export function RequireAuth() {
       <button className="secondary" type="button" onClick={() => authSession.restore()}>다시 시도</button>
     </div>
   )
-  if (status === 'anonymous') return <Navigate to="/" replace />
+  if (status === 'anonymous') return <Navigate to="/login" replace />
   return <Outlet />
 }

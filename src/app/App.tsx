@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { authSession } from '../shared/api/authSession'
 import { AuthCallbackPage } from '../pages/auth/AuthCallbackPage'
+import { LandingPage } from '../pages/landing/LandingPage'
 import { StartPage } from '../pages/start/StartPage'
 import { WelcomePage } from '../pages/welcome/WelcomePage'
 import { ProfilePage } from '../pages/profile/ProfilePage'
@@ -27,7 +28,8 @@ export function App() {
   }), [])
 
   return <Routes>
-    <Route path="/" element={<StartPage />} />
+    <Route path="/" element={<LandingPage />} />
+    <Route path="/login" element={<StartPage />} />
     <Route path="/auth/callback" element={<AuthCallbackPage />} />
     <Route element={<RequireAuth />}>
       <Route path="/welcome" element={<WelcomePage />} />
