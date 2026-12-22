@@ -17,7 +17,7 @@ PLATFORM_WEB_REDIRECT_URI=http://localhost:5173/connections/callback
 ## 인증 흐름
 
 1. 카카오 로그인 버튼에서 PKCE verifier와 challenge를 만들고 서버의 OAuth 시작 주소로 이동합니다.
-2. 카카오 로그인 후 웹 `/auth/callback`에서 일회용 코드를 웹 세션 API로 교환합니다.
+2. 카카오 로그인 후 웹 `/auth/callback`에서 일회용 코드와 `codeChallenge`를 받습니다. 같은 브라우저의 다른 탭으로 돌아와도 challenge별로 최대 10분 유효한 verifier를 찾아 한 번만 교환합니다. 브라우저 공유 저장소를 사용할 수 없으면 탭별 저장소로 처리합니다.
 3. 액세스 토큰은 메모리에만 보관합니다. refresh token은 서버가 `HttpOnly; SameSite=Strict` 쿠키로 관리합니다.
 4. 새로고침하면 refresh API로 액세스 토큰을 복구합니다. 401 응답은 한 번 갱신 후 재요청합니다.
 5. 로그아웃하면 서버에서 refresh token을 폐기하고 클라이언트 데이터를 비웁니다.

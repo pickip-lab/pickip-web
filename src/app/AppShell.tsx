@@ -13,8 +13,8 @@ const navigation = [
 
 export function AppShell() {
   const user = useQuery({ queryKey: ['auth', 'me'], queryFn: () => apiRequest<CurrentUser>('/auth/me'), retry: false })
-  const name = user.data?.displayName?.trim() || '내 정보'
-  const initial = name.slice(0, 1)
+  const name = user.data?.displayName?.trim()
+  const initial = name?.slice(0, 1) || 'P'
   const nav = navigation.map(({ to, icon, label }) => (
     <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'active' : ''}>
       <span className="icon" aria-hidden="true">{icon}</span><span className="label">{label}</span>
@@ -29,8 +29,8 @@ export function AppShell() {
         <nav className="side-nav" aria-label="주 메뉴">{nav}</nav>
         <div className="side-spacer" />
         <p className="side-quote">Pick it, Keep it.<br />중요한 대화를 다시 찾기 쉽게.</p>
-        <NavLink className="profile-trigger" to="/profile">
-          <span className="avatar">{initial}</span><span><strong>{name}</strong><small>내 보관함</small></span>
+        <NavLink className="profile-trigger" to="/profile" aria-label="내 정보">
+          <span className="avatar" aria-hidden="true">{initial}</span><span><strong>내 정보</strong>{name && <small>{name}</small>}</span>
         </NavLink>
       </aside>
       <div>

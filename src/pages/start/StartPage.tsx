@@ -43,9 +43,10 @@ export function StartPage() {
           <h2>중요한 대화를<br />다시 찾기 쉽게.</h2>
           <p>카카오 계정으로 간편하게 시작해 보세요.</p>
           <div className="auth-divider" />
-          <button className="kakao-button" type="button" onClick={login} disabled={busy} aria-label="카카오 로그인">
+          <button className="kakao-button" type="button" onClick={login} disabled={busy || status === 'loading'} aria-label="카카오 로그인">
             <img src={kakaoLogin} alt="카카오 로그인" />
           </button>
+          {status === 'loading' && <p className="auth-note" role="status">로그인 상태를 확인하고 있어요.</p>}
           {error && <p className="form-error" role="alert">{error}</p>}
           <p className="auth-note">처음 이용하면 카카오 로그인 후 계정이 자동으로 만들어집니다.</p>
         </div>
