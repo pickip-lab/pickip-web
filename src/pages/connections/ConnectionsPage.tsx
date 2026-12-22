@@ -30,6 +30,10 @@ export function ConnectionsPage() {
     {error && <p className="form-error" role="alert">{error}</p>}
     <Link className="setup-guide-link" to="/welcome">시작 가이드 이어하기 ↗</Link>
     <RequestState loading={connections.isPending} error={connections.error} retry={() => void connections.refetch()}>
+      <aside className="info-panel" aria-labelledby="capture-info-title">
+        <div><h2 id="capture-info-title">메시지는 언제 저장되나요?</h2><p>플랫폼을 연결하고 수집 규칙을 설정한 뒤, 메신저에서 정한 이모지를 눌러 주세요. 이미 보관한 메시지는 연결을 해제해도 유지돼요.</p></div>
+        {connections.data?.some((item) => item.status === 'CONNECTED') && <Link className="info-panel-link" to="/rules">수집 규칙 설정 <span aria-hidden="true">↗</span></Link>}
+      </aside>
       <div className="connection-grid">
         {providerKeys.map((provider) => {
           const info = providers[provider]
@@ -46,8 +50,6 @@ export function ConnectionsPage() {
           </article>
         })}
       </div>
-      <div className="info-panel"><strong>메시지는 언제 저장되나요?</strong><p>연결 후 정한 이모지를 직접 누른 메시지만 보관함에 들어옵니다. 연결을 해제해도 이미 저장된 메시지는 유지됩니다.</p></div>
-      {connections.data?.length === 0 && <p className="small muted">연결을 마치면 <Link to="/rules">수집 규칙</Link>을 만들어 주세요.</p>}
     </RequestState>
   </>
 }
