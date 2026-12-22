@@ -73,6 +73,7 @@ export class AuthSession {
     })
     if (!response.ok) throw await errorFromResponse(response)
     const body: TokenResponse = await response.json()
+    if (typeof body.accessToken !== 'string' || !body.accessToken) throw new Error('인증 응답이 올바르지 않습니다.')
     this.generation += 1
     this.accessToken = body.accessToken
     this.setStatus('authenticated')
