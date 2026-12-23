@@ -9,6 +9,7 @@ import { ProfilePage } from '../pages/profile/ProfilePage'
 import { ConnectionsPage } from '../pages/connections/ConnectionsPage'
 import { ConnectionDetailPage } from '../pages/connections/ConnectionDetailPage'
 import { ConnectionCallbackPage } from '../pages/connections/ConnectionCallbackPage'
+import { DiscordConnectPage } from '../pages/connections/DiscordConnectPage'
 import { RulesPage } from '../pages/rules/RulesPage'
 import { RuleEditorPage } from '../pages/rules/RuleEditorPage'
 import { InboxPage } from '../pages/inbox/InboxPage'
@@ -21,7 +22,7 @@ import { queryClient } from './queryClient'
 export function App() {
   const location = useLocation()
   useEffect(() => {
-    if (location.pathname !== '/auth/callback') void authSession.restore()
+    if (location.pathname !== '/auth/callback' && location.pathname !== '/discord/connect') void authSession.restore()
   }, [location.pathname])
   useEffect(() => authSession.subscribe(() => {
     if (authSession.getSnapshot().status === 'anonymous') queryClient.clear()
@@ -31,6 +32,7 @@ export function App() {
     <Route path="/" element={<LandingPage />} />
     <Route path="/login" element={<StartPage />} />
     <Route path="/auth/callback" element={<AuthCallbackPage />} />
+    <Route path="/discord/connect" element={<DiscordConnectPage />} />
     <Route element={<RequireAuth />}>
       <Route path="/welcome" element={<WelcomePage />} />
       <Route element={<AppShell />}>
