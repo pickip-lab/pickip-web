@@ -20,7 +20,7 @@ export function ConnectionDetailPage() {
     try {
       const { authorizationUrl } = await beginConnection(connection.provider)
       const url = new URL(authorizationUrl)
-      if (url.protocol !== 'https:') throw new Error('Unexpected authorization URL')
+      if (url.protocol !== 'https:' && url.origin !== window.location.origin) throw new Error('Unexpected authorization URL')
       window.location.assign(url.href)
     } catch (cause) { setError(errorMessage(cause)) }
   }
